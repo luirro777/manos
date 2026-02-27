@@ -6,8 +6,8 @@
 
 <!-- Hero -->
 <div class="hero">
-  <h1>Servicios &amp; Emprendimientos</h1>
-  <p>Encontrá productos y servicios ofrecidos por nuestros afiliados. Apoyá la comunidad universitaria.</p>
+  <h1>Manos <span>Compañeras</span></h1>
+  <p>Cartilla de productos y servicios ofrecidos por docentes de la UNC. Apoyá a tus compañeras y compañeros.</p>
   <form method="get" action="{% url 'portal:home' %}">
     {% if categoria_activa %}
       <input type="hidden" name="categoria" value="{{ categoria_activa }}" />
