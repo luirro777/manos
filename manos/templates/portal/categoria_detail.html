@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}{{ categoria }} — Manos{% endblock %}
+
+{% block content %}
+<div class="detail-header">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="{% url 'portal:home' %}">Inicio</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:.7rem"></i>
+      <span>{{ categoria.nombre }}</span>
+    </div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:2rem">
+      {% if categoria.icono %}<i class="{{ categoria.icono }}" style="color:var(--rust)"></i> {% endif %}
+      {{ categoria.nombre }}
+    </h1>
+    {% if categoria.descripcion %}
+      <p style="color:var(--muted);margin-top:.5rem">{{ categoria.descripcion }}</p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="cat-strip">
+  <div class="cat-strip-inner">
+    <a href="{% url 'portal:home' %}" class="cat-chip">
+      <i class="fa-solid fa-border-all"></i> Todas
+    </a>
+    {% for cat in categorias %}
+      <a href="{{ cat.get_absolute_url }}"
+         class="cat-chip {% if cat.slug == categoria.slug %}active{% endif %}">
+        {% if cat.icono %}<i class="{{ cat.icono }}"></i>{% endif %} {{ cat.nombre }}
+      </a>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="container section">
+  <div class="section-heading">
+    <h2>{{ categoria.nombre }}</h2>
+    <small>{{ page_obj.paginator.count }} servicio{{ page_obj.paginator.count|pluralize }}</small>
+  </div>
+
+  {% if servicios %}
+    <div class="cards-grid">
+      {% for s in servicios %}
+        <a href="{{ s.get_absolute_url }}" class="card">
+          {% if s.destacado %}<span class="card-badge">⭐ Destacado</span>{% endif %}
+          <div class="card-title">{{ s.nombre_emprendimiento|default:s.afiliado }}</div>
+          <div class="card-desc">{{ s.descripcion }}</div>
+          <div class="card-meta">
+            {% if s.ubicacion %}<span><i class="fa-solid fa-location-dot"></i> {{ s.ubicacion }}</span>{% endif %}
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <i class="fa-regular fa-folder-open"></i>
+      <h3>Sin servicios en esta categoría</h3>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

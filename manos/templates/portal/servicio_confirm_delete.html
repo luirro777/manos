@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Eliminar — Manos{% endblock %}
+
+{% block content %}
+<div class="form-card" style="max-width:520px">
+  <h1 style="color:#c0392b">¿Eliminar este servicio?</h1>
+  <p style="margin:1rem 0;color:var(--ink-lt)">
+    Estás por eliminar permanentemente <strong>{{ object }}</strong>.
+    Esta acción no se puede deshacer.
+  </p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-actions">
+      <button type="submit" class="btn-danger">
+        <i class="fa-solid fa-trash"></i> Sí, eliminar
+      </button>
+      <a href="{{ object.get_absolute_url }}" class="btn-secondary">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

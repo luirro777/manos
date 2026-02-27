@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}Manos — Servicios y emprendimientos de afiliados{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<div class="hero">
+  <h1>Servicios &amp; Emprendimientos</h1>
+  <p>Encontrá productos y servicios ofrecidos por nuestros afiliados. Apoyá la comunidad universitaria.</p>
+  <form method="get" action="{% url 'portal:home' %}">
+    {% if categoria_activa %}
+      <input type="hidden" name="categoria" value="{{ categoria_activa }}" />
+    {% endif %}
+    <div class="search-wrap">
+      <i class="fa-solid fa-magnifying-glass search-icon"></i>
+      <input
+        class="search-input"
+        type="search"
+        name="q"
+        value="{{ query }}"
+        placeholder="Buscá un servicio, producto o nombre…"
+        autocomplete="off"
+      />
+      <button type="submit" class="btn-primary search-btn">Buscar</button>
+    </div>
+  </form>
+</div>
+
+<!-- Categories strip -->
+<div class="cat-strip">
+  <div class="cat-strip-inner">
+    <a href="{% url 'portal:home' %}{% if query %}?q={{ query }}{% endif %}"
+       class="cat-chip {% if not categoria_activa %}active{% endif %}">
+      <i class="fa-solid fa-border-all"></i> Todas
+    </a>
+    {% for cat in categorias %}
+      <a href="?{% if query %}q={{ query }}&{% endif %}categoria={{ cat.slug }}"
+         class="cat-chip {% if categoria_activa == cat.slug %}active{% endif %}">
+        {% if cat.icono %}<i class="{{ cat.icono }}"></i> {% endif %}{{ cat.nombre }}
+      </a>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Listing -->
+<div class="container section">
+  <div class="section-heading">
+    <h2>
+      {% if query %}
+        Resultados para &ldquo;{{ query }}&rdquo;
+      {% elif categoria_activa %}
+        Categoría
+      {% else %}
+        Todos los servicios
+      {% endif %}
+    </h2>
+    <small>{{ total }} resultado{{ total|pluralize }}</small>
+  </div>
+
+  {% if servicios %}
+    <div class="cards-grid">
+      {% for s in servicios %}
+        <a href="{{ s.get_absolute_url }}" class="card">
+          {% if s.destacado %}
+            <span class="card-badge">⭐ Destacado</span>
+          {% endif %}
+          {% if s.categoria %}
+            <div class="card-cat">
+              {% if s.categoria.icono %}<i class="{{ s.categoria.icono }}"></i>{% endif %}
+              {{ s.categoria.nombre }}
+            </div>
+          {% endif %}
+          <div class="card-title">{{ s.nombre_emprendimiento|default:s.afiliado }}</div>
+          <div class="card-desc">{{ s.descripcion }}</div>
+          <div class="card-meta">
+            {% if s.ubicacion %}
+              <span><i class="fa-solid fa-location-dot"></i> {{ s.ubicacion }}</span>
+            {% endif %}
+            {% if s.afiliado.dependencia %}
+              <span><i class="fa-solid fa-building-columns"></i> {{ s.afiliado.dependencia.nombre }}</span>
+            {% endif %}
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if is_paginated %}
+      <div class="pagination">
+        {% if page_obj.has_previous %}
+          <a class="page-link" href="?{% if query %}q={{ query }}&{% endif %}{% if categoria_activa %}categoria={{ categoria_activa }}&{% endif %}page={{ page_obj.previous_page_number }}">
+            <i class="fa-solid fa-chevron-left"></i>
+          </a>
+        {% endif %}
+        {% for num in page_obj.paginator.page_range %}
+          <a class="page-link {% if num == page_obj.number %}current{% endif %}"
+             href="?{% if query %}q={{ query }}&{% endif %}{% if categoria_activa %}categoria={{ categoria_activa }}&{% endif %}page={{ num }}">{{ num }}</a>
+        {% endfor %}
+        {% if page_obj.has_next %}
+          <a class="page-link" href="?{% if query %}q={{ query }}&{% endif %}{% if categoria_activa %}categoria={{ categoria_activa }}&{% endif %}page={{ page_obj.next_page_number }}">
+            <i class="fa-solid fa-chevron-right"></i>
+          </a>
+        {% endif %}
+      </div>
+    {% endif %}
+
+  {% else %}
+    <div class="empty-state">
+      <i class="fa-regular fa-face-sad-tear"></i>
+      <h3>No se encontraron resultados</h3>
+      <p>Intentá con otro término o explorá todas las categorías.</p>
+    </div>
+  {% endif %}
+</div>
+
+{% endblock %}

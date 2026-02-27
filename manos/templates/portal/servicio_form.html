@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}{% if object %}Editar servicio{% else %}Nuevo servicio{% endif %} — Manos{% endblock %}
+
+{% block content %}
+<div class="form-card">
+  <div class="breadcrumb">
+    <a href="{% url 'portal:home' %}">Inicio</a>
+    <i class="fa-solid fa-chevron-right" style="font-size:.7rem"></i>
+    {% if object %}
+      <a href="{{ object.get_absolute_url }}">{{ object }}</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:.7rem"></i>
+      <span>Editar</span>
+    {% else %}
+      <span>Nuevo servicio</span>
+    {% endif %}
+  </div>
+
+  <h1>{% if object %}Editar servicio{% else %}Publicar nuevo servicio{% endif %}</h1>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="form-group">
+        <label for="{{ field.id_for_label }}">
+          {{ field.label }}{% if field.field.required %} <span style="color:var(--rust)">*</span>{% endif %}
+        </label>
+        {{ field }}
+        {% if field.errors %}
+          <ul style="color:#c0392b;font-size:.82rem;margin-top:.3rem;list-style:none">
+            {% for e in field.errors %}<li>{{ e }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+        {% if field.help_text %}
+          <p style="color:var(--muted);font-size:.8rem;margin-top:.25rem">{{ field.help_text }}</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary">
+        <i class="fa-solid fa-floppy-disk"></i>
+        {% if object %}Guardar cambios{% else %}Publicar{% endif %}
+      </button>
+      <a href="{% if object %}{{ object.get_absolute_url }}{% else %}{% url 'portal:home' %}{% endif %}" class="btn-secondary">
+        Cancelar
+      </a>
+    </div>
+  </form>
+</div>
+{% endblock %}

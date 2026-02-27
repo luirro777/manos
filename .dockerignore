@@ -1,0 +1,16 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+.env
+.env.local
+.env.prod
+.git/
+.gitignore
+.dockerignore
+*.md
+media/
+staticfiles/
+.idea/
+.vscode/

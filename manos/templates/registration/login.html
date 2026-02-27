@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Ingresar — Manos{% endblock %}
+
+{% block content %}
+<div class="form-card" style="max-width:420px">
+  <h1>Ingresar</h1>
+  <form method="post">
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="form-group">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% for e in field.errors %}<p style="color:#c0392b;font-size:.82rem">{{ e }}</p>{% endfor %}
+      </div>
+    {% endfor %}
+    <div class="form-actions">
+      <button type="submit" class="btn-primary"><i class="fa-solid fa-right-to-bracket"></i> Ingresar</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
