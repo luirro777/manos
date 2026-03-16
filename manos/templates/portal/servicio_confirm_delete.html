@@ -1,21 +1,36 @@
 {% extends "base.html" %}
+
 {% block title %}Eliminar — Manos{% endblock %}
 
 {% block content %}
-<div class="form-card" style="max-width:520px">
-  <h1 style="color:#c0392b">¿Eliminar este servicio?</h1>
-  <p style="margin:1rem 0;color:var(--ink-lt)">
-    Estás por eliminar permanentemente <strong>{{ object }}</strong>.
-    Esta acción no se puede deshacer.
-  </p>
-  <form method="post">
-    {% csrf_token %}
-    <div class="form-actions">
-      <button type="submit" class="btn-danger">
-        <i class="fa-solid fa-trash"></i> Sí, eliminar
-      </button>
-      <a href="{{ object.get_absolute_url }}" class="btn-secondary">Cancelar</a>
+<div class="container py-5">
+  <div class="row justify-content-center text-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4 p-md-5">
+          <div class="mb-4 text-danger display-3">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <h1 class="h3 fw-bold mb-3 text-danger">¿Eliminar este servicio?</h1>
+          <p class="text-muted mb-4">
+            Estás por eliminar permanentemente <strong>{{ object }}</strong>.<br>
+            <span class="small text-danger fw-bold">Esta acción no se puede deshacer.</span>
+          </p>
+
+          <form method="post">
+            {% csrf_token %}
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-danger fw-bold py-2">
+                <i class="fa-solid fa-trash me-2"></i> Sí, eliminar para siempre
+              </button>
+              <a href="{{ object.get_absolute_url }}" class="btn btn-light py-2 border">
+                Cancelar y volver
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
     </div>
-  </form>
+  </div>
 </div>
 {% endblock %}

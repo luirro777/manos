@@ -4,86 +4,131 @@
 
 {% block content %}
 
-<div class="detail-header">
+<div class="bg-white border-bottom py-5">
   <div class="container">
-    <div class="breadcrumb">
-      <a href="{% url 'portal:home' %}">Inicio</a>
-      <i class="fa-solid fa-chevron-right" style="font-size:.7rem"></i>
-      {% if servicio.categoria %}
-        <a href="{{ servicio.categoria.get_absolute_url }}">{{ servicio.categoria.nombre }}</a>
-        <i class="fa-solid fa-chevron-right" style="font-size:.7rem"></i>
+    <nav aria-label="breadcrumb" class="mb-4 small">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'portal:home' %}" class="text-success text-decoration-none">Inicio</a></li>
+        {% if servicio.categoria %}
+          <li class="breadcrumb-item"><a href="{{ servicio.categoria.get_absolute_url }}" class="text-success text-decoration-none">{{ servicio.categoria.nombre }}</a></li>
+        {% endif %}
+        <li class="breadcrumb-item active" aria-current="page">{{ servicio.nombre_emprendimiento|default:servicio.afiliado }}</li>
+      </ol>
+    </nav>
+
+    <div class="row align-items-center g-4">
+      <div class="col-md-8">
+        {% if servicio.categoria %}
+          <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-2 mb-3 text-uppercase fw-bold ls-wide small">
+            {% if servicio.categoria.icono %}<i class="{{ servicio.categoria.icono }} me-1"></i>{% endif %}
+            {{ servicio.categoria.nombre }}
+          </span>
+        {% endif %}
+
+        <h1 class="display-5 fw-bold text-dark mb-2">
+          {{ servicio.nombre_emprendimiento|default:servicio.afiliado }}
+        </h1>
+        
+        <p class="lead text-muted mb-0">
+          Publicado por <strong class="text-dark">{{ servicio.afiliado.nombre_completo }}</strong>
+          {% if servicio.afiliado.dependencia %} · <span class="badge bg-light text-dark border fw-normal">{{ servicio.afiliado.dependencia }}</span>{% endif %}
+        </p>
+      </div>
+      
+      {% if user.is_authenticated %}
+        <div class="col-md-4 text-md-end">
+          <div class="d-inline-flex gap-2">
+            <a href="{% url 'portal:servicio_update' servicio.pk %}" class="btn btn-outline-success px-4">
+              <i class="fa-solid fa-pen me-2"></i> Editar
+            </a>
+            <a href="{% url 'portal:servicio_delete' servicio.pk %}" class="btn btn-outline-danger px-4">
+              <i class="fa-solid fa-trash me-2"></i> Eliminar
+            </a>
+          </div>
+        </div>
       {% endif %}
-      <span>{{ servicio.nombre_emprendimiento|default:servicio.afiliado }}</span>
     </div>
-
-    {% if servicio.categoria %}
-      <div class="card-cat" style="margin-bottom:.6rem">
-        {% if servicio.categoria.icono %}<i class="{{ servicio.categoria.icono }}"></i>{% endif %}
-        {{ servicio.categoria.nombre }}
-      </div>
-    {% endif %}
-
-    <h1 style="font-family:'Playfair Display',serif;font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:.4rem">
-      {{ servicio.nombre_emprendimiento|default:servicio.afiliado }}
-    </h1>
-    <p style="color:var(--muted);font-size:.9rem">
-      Publicado por <strong style="color:var(--ink-lt)">{{ servicio.afiliado.nombre_completo }}</strong>
-      {% if servicio.afiliado.dependencia %} · {{ servicio.afiliado.dependencia }}{% endif %}
-    </p>
-
-    {% if user.is_authenticated %}
-      <div style="display:flex;gap:.7rem;margin-top:1rem;flex-wrap:wrap">
-        <a href="{% url 'portal:servicio_update' servicio.pk %}" class="btn-primary">
-          <i class="fa-solid fa-pen"></i> Editar
-        </a>
-        <a href="{% url 'portal:servicio_delete' servicio.pk %}" class="btn-secondary" style="color:var(--ink-lt)">
-          <i class="fa-solid fa-trash"></i> Eliminar
-        </a>
-      </div>
-    {% endif %}
   </div>
 </div>
 
-<div class="detail-body">
-  <div class="container">
-    <div class="grid-2">
-      <!-- Description -->
-      <div>
-        <h2 style="font-family:'Playfair Display',serif;font-size:1.25rem;margin-bottom:1rem">Descripción</h2>
-        <div class="prose">{{ servicio.descripcion|linebreaks }}</div>
-      </div>
-
-      <!-- Info sidebar -->
-      <div class="info-box">
-        {% if servicio.contacto %}
-          <div class="info-row">
-            <span class="label"><i class="fa-solid fa-phone" style="width:14px"></i> Contacto</span>
-            <span class="value">{{ servicio.contacto }}</span>
-          </div>
-        {% endif %}
-        {% if servicio.ubicacion %}
-          <div class="info-row">
-            <span class="label"><i class="fa-solid fa-location-dot" style="width:14px"></i> Ubicación</span>
-            <span class="value">{{ servicio.ubicacion }}</span>
-          </div>
-        {% endif %}
+<div class="container py-5">
+  <div class="row g-5">
+    <!-- Description -->
+    <div class="col-lg-8">
+      <div class="bg-white p-4 p-md-5 rounded shadow-sm border">
+        <h2 class="h4 fw-bold mb-4 border-bottom pb-3">Descripción del Servicio</h2>
+        <div class="fs-5 text-dark-emphasis" style="line-height: 1.8;">
+          {{ servicio.descripcion|linebreaks }}
+        </div>
+        
         {% if servicio.redes_sociales %}
-          <div class="info-row">
-            <span class="label"><i class="fa-solid fa-share-nodes" style="width:14px"></i> Redes</span>
-            <span class="value" style="white-space:pre-wrap">{{ servicio.redes_sociales }}</span>
+          <div class="mt-5 pt-4 border-top">
+            <h3 class="h6 fw-bold text-uppercase text-muted mb-3">Redes Sociales y Links</h3>
+            <div class="p-3 bg-light rounded text-dark fs-6" style="white-space: pre-wrap;">{{ servicio.redes_sociales }}</div>
           </div>
         {% endif %}
-        {% if servicio.afiliado.email %}
-          <div class="info-row">
-            <span class="label"><i class="fa-solid fa-envelope" style="width:14px"></i> Email</span>
-            <span class="value">
-              <a href="mailto:{{ servicio.afiliado.email }}" style="color:var(--rust)">{{ servicio.afiliado.email }}</a>
-            </span>
+      </div>
+    </div>
+
+    <!-- Info sidebar -->
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm sticky-top" style="top: 100px;">
+        <div class="card-body p-4">
+          <h3 class="h5 fw-bold mb-4">Información de contacto</h3>
+          
+          <div class="d-flex flex-column gap-4">
+            {% if servicio.contacto %}
+              <div class="d-flex gap-3">
+                <div class="flex-shrink-0 text-success fs-4">
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                <div>
+                  <small class="text-muted d-block text-uppercase fw-bold ls-wide" style="font-size: .7rem;">Contacto principal</small>
+                  <span class="fs-6 fw-medium">{{ servicio.contacto }}</span>
+                </div>
+              </div>
+            {% endif %}
+
+            {% if servicio.ubicacion %}
+              <div class="d-flex gap-3">
+                <div class="flex-shrink-0 text-success fs-4">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <small class="text-muted d-block text-uppercase fw-bold ls-wide" style="font-size: .7rem;">Ubicación</small>
+                  <span class="fs-6 fw-medium">{{ servicio.ubicacion }}</span>
+                </div>
+              </div>
+            {% endif %}
+
+            {% if servicio.afiliado.email %}
+              <div class="d-flex gap-3">
+                <div class="flex-shrink-0 text-success fs-4">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div>
+                  <small class="text-muted d-block text-uppercase fw-bold ls-wide" style="font-size: .7rem;">Correo electrónico</small>
+                  <a href="mailto:{{ servicio.afiliado.email }}" class="fs-6 fw-medium text-success text-decoration-none">{{ servicio.afiliado.email }}</a>
+                </div>
+              </div>
+            {% endif %}
+
+            <div class="d-flex gap-3 pt-3 border-top mt-2">
+              <div class="flex-shrink-0 text-muted fs-5">
+                <i class="fa-solid fa-calendar"></i>
+              </div>
+              <div>
+                <small class="text-muted d-block text-uppercase fw-bold ls-wide" style="font-size: .7rem;">Publicado el</small>
+                <span class="small text-muted">{{ servicio.fecha_alta|date:"j N Y" }}</span>
+              </div>
+            </div>
           </div>
-        {% endif %}
-        <div class="info-row">
-          <span class="label"><i class="fa-solid fa-calendar" style="width:14px"></i> Alta</span>
-          <span class="value">{{ servicio.fecha_alta|date:"j N Y" }}</span>
+          
+          <div class="mt-4">
+            <button class="btn btn-success w-100 fw-bold py-2" onclick="window.print()">
+              <i class="fa-solid fa-print me-2"></i> Imprimir ficha
+            </button>
+          </div>
         </div>
       </div>
     </div>

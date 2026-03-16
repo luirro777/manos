@@ -1,0 +1,188 @@
+:root {
+  --sand:     #e9e1d4;
+  --cream:    #f5efe4;
+  --paper:    #faf6ef;
+  --green:    #1a5c3a;
+  --green-dk: #0f3c25;
+  --green-lt: #2d8055;
+  --yellow:   #f2c830;
+  --yellow-lt:#fde97a;
+  --coral:    #e8704a;
+  --ink:      #1a1a18;
+  --ink-lt:   #3d3d35;
+  --muted:    #7a7568;
+  --border:   #d8cfbf;
+  --radius:   14px;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--sand);
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Navbar ─────────────────────────────────────── */
+.navbar {
+  background: var(--green);
+  box-shadow: 0 3px 16px rgba(15,40,20,.25);
+}
+
+.navbar-brand-text .line1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: #fff;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.navbar-brand-text .line2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--yellow);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* ── Hero ───────────────────────────────────────── */
+.hero {
+  background: var(--green);
+  color: #fff;
+  padding: 4rem 0 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+
+.hero h1 span {
+  color: var(--yellow);
+}
+
+/* ── Cards ──────────────────────────────────────── */
+.card-servicio {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: transform .2s, box-shadow .2s;
+  height: 100%;
+}
+
+.card-servicio:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(15,40,20,.15);
+  border-color: var(--green-lt);
+}
+
+.card-servicio .card-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* ── Forms & Inputs ─────────────────────────────── */
+input[type="text"],
+input[type="email"],
+input[type="url"],
+input[type="password"],
+input[type="number"],
+input[type="search"],
+select,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #212529;
+  background-color: #fff;
+  background-clip: padding-box;
+  border: 1px solid #dee2e6;
+  appearance: none;
+  border-radius: 0.375rem;
+  transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  color: #212529;
+  background-color: #fff;
+  border-color: #8bc34a;
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgba(26, 92, 58, 0.25);
+}
+
+/* ── Utilities ──────────────────────────────────── */
+.btn-yellow {
+  background: var(--yellow);
+  color: var(--green-dk);
+  font-weight: 700;
+  border: none;
+}
+
+.btn-yellow:hover {
+  background: var(--yellow-lt);
+  color: var(--green-dk);
+}
+
+.cat-button {
+  font-size: 1.05rem;
+  font-weight: 500;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+
+.cat-wrapper {
+  /* Permite que las categorías se vean todas envolviendo en varias líneas */
+  /* si son muchas, manteniendo un espaciado limpio */
+  justify-content: center;
+}
+
+.ls-wide {
+  letter-spacing: 0.05em;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ── Footer ─────────────────────────────────────── */
+footer {
+  background: var(--green-dk);
+  color: rgba(255,255,255,.5);
+  padding: 2rem 0;
+  margin-top: auto;
+}
+
+footer a {
+  color: var(--yellow);
+  text-decoration: none;
+}
