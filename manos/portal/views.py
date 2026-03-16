@@ -1,6 +1,8 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Q
+from django.http import JsonResponse
 from django.urls import reverse_lazy
+from django.views import View
 from django.views.generic import (
     CreateView,
     DeleteView,
@@ -9,7 +11,8 @@ from django.views.generic import (
     UpdateView,
 )
 
-from .models import Categoria, Servicio
+from .forms import ServicioForm, AfiliadoQuickForm, CategoriaQuickForm, DependenciaQuickForm
+from .models import Categoria, Servicio, Afiliado, Dependencia
 
 
 # ─── Public Views ─────────────────────────────────────────────────────────────
@@ -82,35 +85,25 @@ class ServicioDetailView(DetailView):
 
 class ServicioCreateView(LoginRequiredMixin, CreateView):
     model = Servicio
+    form_class = ServicioForm
     template_name = "portal/servicio_form.html"
-    fields = [
-        "afiliado",
-        "categoria",
-        "nombre_emprendimiento",
-        "descripcion",
-        "contacto",
-        "ubicacion",
-        "redes_sociales",
-        "activo",
-        "destacado",
-    ]
     success_url = reverse_lazy("portal:home")
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx["dependencias_list"] = Dependencia.objects.all()
+        return ctx
 
 
 class ServicioUpdateView(LoginRequiredMixin, UpdateView):
     model = Servicio
+    form_class = ServicioForm
     template_name = "portal/servicio_form.html"
-    fields = [
-        "afiliado",
-        "categoria",
-        "nombre_emprendimiento",
-        "descripcion",
-        "contacto",
-        "ubicacion",
-        "redes_sociales",
-        "activo",
-        "destacado",
-    ]
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx["dependencias_list"] = Dependencia.objects.all()
+        return ctx
 
     def get_success_url(self):
         return self.object.get_absolute_url()
@@ -120,3 +113,41 @@ class ServicioDeleteView(LoginRequiredMixin, DeleteView):
     model = Servicio
     template_name = "portal/servicio_confirm_delete.html"
     success_url = reverse_lazy("portal:home")
+
+
+# ─── Quick Create AJAX Views ───────────────────────────────────────────────
+
+class AfiliadoQuickCreateView(LoginRequiredMixin, View):
+    def post(self, request, *args, **kwargs):
+        form = AfiliadoQuickForm(request.POST)
+        if form.is_valid():
+            afiliado = form.save()
+            return JsonResponse({
+                "id": afiliado.pk,
+                "text": str(afiliado)
+            }, status=201)
+        return JsonResponse({"errors": form.errors}, status=400)
+
+
+class CategoriaQuickCreateView(LoginRequiredMixin, View):
+    def post(self, request, *args, **kwargs):
+        form = CategoriaQuickForm(request.POST)
+        if form.is_valid():
+            categoria = form.save()
+            return JsonResponse({
+                "id": categoria.pk,
+                "text": str(categoria)
+            }, status=201)
+        return JsonResponse({"errors": form.errors}, status=400)
+
+
+class DependenciaQuickCreateView(LoginRequiredMixin, View):
+    def post(self, request, *args, **kwargs):
+        form = DependenciaQuickForm(request.POST)
+        if form.is_valid():
+            dependencia = form.save()
+            return JsonResponse({
+                "id": dependencia.pk,
+                "text": str(dependencia)
+            }, status=201)
+        return JsonResponse({"errors": form.errors}, status=400)

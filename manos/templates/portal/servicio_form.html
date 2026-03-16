@@ -1,4 +1,10 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block extra_head %}
+<!-- Tom Select CSS -->
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet">
+{% endblock %}
 
 {% block title %}{% if object %}Editar servicio{% else %}Nuevo servicio{% endif %} — Manos{% endblock %}
 
@@ -29,7 +35,7 @@
           </h1>
           <p class="text-muted mb-5">Completá los campos a continuación para que otros puedan encontrar tu servicio.</p>
 
-          <form method="post" novalidate>
+          <form method="post" id="servicioForm" novalidate>
             {% csrf_token %}
             
             {% if form.non_field_errors %}
@@ -46,16 +52,25 @@
                     {% if field.field.required %}<span class="text-danger">*</span>{% endif %}
                   </label>
                   
-                  {% if field.field.widget.input_type == 'checkbox' %}
+                  {% if field.name == 'afiliado' or field.name == 'categoria' %}
+                    <div class="input-group">
+                      {{ field }}
+                      <button class="btn btn-outline-success" type="button" data-bs-toggle="modal" 
+                              data-bs-target="#modal{{ field.name|capfirst }}">
+                        <i class="fa-solid fa-plus"></i>
+                      </button>
+                    </div>
+                  {% elif field.field.widget.input_type == 'checkbox' %}
                     <div class="form-check form-switch mt-1">
                       <input class="form-check-input" type="checkbox" name="{{ field.name }}" id="{{ field.id_for_label }}" {% if field.value %}checked{% endif %}>
                       <label class="form-check-label text-muted" for="{{ field.id_for_label }}">{{ field.help_text|default:"Activar" }}</label>
                     </div>
                   {% else %}
                     {{ field }}
-                    {% if field.help_text and not field.field.widget.input_type == 'checkbox' %}
-                      <div class="form-text small">{{ field.help_text }}</div>
-                    {% endif %}
+                  {% endif %}
+
+                  {% if field.help_text and field.field.widget.input_type != 'checkbox' %}
+                    <div class="form-text small">{{ field.help_text }}</div>
                   {% endif %}
 
                   {% if field.errors %}
@@ -83,4 +98,128 @@
   </div>
 </div>
 
+<!-- Modal Afiliado -->
+<div class="modal fade" id="modalAfiliado" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">Nuevo Afiliado</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form id="quickAfiliadoForm">
+        <div class="modal-body">
+          <div id="afiliadoErrors"></div>
+          {% csrf_token %}
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">APELLIDO</label>
+              <input type="text" name="apellido" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">NOMBRE</label>
+              <input type="text" name="nombre" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">LEGAJO</label>
+              <input type="text" name="legajo" class="form-control">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">EMAIL</label>
+              <input type="email" name="email" class="form-control">
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-bold">DEPENDENCIA</label>
+              <div class="input-group">
+                <select name="dependencia" id="id_quick_dependencia" class="form-select tom-select-modal">
+                  <option value="">---------</option>
+                  {% for dep in dependencias_list %}
+                    <option value="{{ dep.pk }}">{{ dep.nombre }}</option>
+                  {% endfor %}
+                </select>
+                <button class="btn btn-outline-success" type="button" data-bs-toggle="modal" data-bs-target="#modalDependencia">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cerrar</button>
+          <button type="submit" class="btn btn-success fw-bold">Guardar Afiliado</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Dependencia -->
+<div class="modal fade" id="modalDependencia" tabindex="-1" aria-hidden="true" style="z-index: 1060;">
+  <div class="modal-dialog">
+    <div class="modal-content shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">Nueva Dependencia</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form id="quickDependenciaForm">
+        <div class="modal-body">
+          <div id="dependenciaErrors"></div>
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label small fw-bold">NOMBRE DE LA DEPENDENCIA</label>
+            <input type="text" name="nombre" class="form-control" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cerrar</button>
+          <button type="submit" class="btn btn-success fw-bold">Guardar Dependencia</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Categoría -->
+<div class="modal fade" id="modalCategoria" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">Nueva Categoría</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form id="quickCategoriaForm">
+        <div class="modal-body">
+          <div id="categoriaErrors"></div>
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label small fw-bold">NOMBRE</label>
+            <input type="text" name="nombre" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-bold">ÍCONO (Font Awesome)</label>
+            <input type="text" name="icono" class="form-control" placeholder="fa-solid fa-star">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cerrar</button>
+          <button type="submit" class="btn btn-success fw-bold">Guardar Categoría</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<!-- Tom Select JS -->
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/js/tom-select.complete.min.js"></script>
+<!-- Configuration for servicio_form.js -->
+<script>
+  const formUrls = {
+    afiliadoQuickCreate: "{% url 'portal:afiliado_quick_create' %}",
+    categoriaQuickCreate: "{% url 'portal:categoria_quick_create' %}",
+    dependenciaQuickCreate: "{% url 'portal:dependencia_quick_create' %}"
+  };
+</script>
+<script src="{% static 'portal/js/servicio_form.js' %}"></script>
 {% endblock %}

@@ -94,7 +94,27 @@ body {
   color: var(--ink);
 }
 
-/* ── Forms & Inputs ─────────────────────────────── */
+/* ── Tom Select & Inputs ─────────────────────────── */
+.ts-control { 
+  border-radius: 0.375rem !important; 
+  padding: 0.6rem 0.75rem !important; 
+}
+
+.input-group > .ts-wrapper { 
+  flex: 1 1 auto; 
+  width: 1%; 
+}
+
+.input-group > .ts-wrapper .ts-control { 
+  border-top-right-radius: 0 !important; 
+  border-bottom-right-radius: 0 !important; 
+}
+
+/* Ajuste para que Tom Select se vea bien dentro de modales */
+.ts-dropdown { 
+  z-index: 2000 !important; 
+}
+
 input[type="text"],
 input[type="email"],
 input[type="url"],

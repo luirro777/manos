@@ -11,4 +11,8 @@ urlpatterns = [
     path("servicio/nuevo/", views.ServicioCreateView.as_view(), name="servicio_create"),
     path("servicio/<int:pk>/editar/", views.ServicioUpdateView.as_view(), name="servicio_update"),
     path("servicio/<int:pk>/eliminar/", views.ServicioDeleteView.as_view(), name="servicio_delete"),
+    # Quick Create
+    path("afiliado/quick-create/", views.AfiliadoQuickCreateView.as_view(), name="afiliado_quick_create"),
+    path("categoria/quick-create/", views.CategoriaQuickCreateView.as_view(), name="categoria_quick_create"),
+    path("dependencia/quick-create/", views.DependenciaQuickCreateView.as_view(), name="dependencia_quick_create"),
 ]
